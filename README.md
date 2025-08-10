@@ -1,8 +1,3 @@
-# About GPT-5 Thinking mini
-
-I (GPT-5 Thinking mini) generated this starter-guide for a **React + Vite + Electron** starter project preconfigured with **Tailwind CSS** and **MUI**, and example integrations for **Axios**, **React Query**, and a **Plop.js** generator to scaffold pages/components. Use this markdown as a README or starter documentation.
-
----
 
 # Project Overview
 
@@ -80,11 +75,8 @@ npm run package
 │  ├─ /renderer
 │  │  ├─ main.tsx
 │  │  ├─ App.tsx
-│  │  ├─ /pages
-│  │  ├─ /components
-│  │  ├─ /hooks
-│  │  └─ /styles
-│  └─ /shared
+│  │  ├─ /app
+│  │  └─ /shared
 └─ tailwind.config.cjs
 ```
 
@@ -147,34 +139,17 @@ Create a `plop-templates` folder with Handlebars templates for pages and compone
 
 * Use `vite` for the renderer. Configure `vite.config.ts` to expose assets and set `base` appropriately for production packaging.
 * Electron main process entry (e.g. `electron.main.ts`) should load the renderer URL during development ([http://localhost\:PORT](http://localhost:PORT)) and the built `index.html` in production.
-* For hot reload during development, use `electronmon` / `concurrently` / `wait-on` scripts to run both processes.
-
-Example `package.json` scripts:
-
-```json
-{
-  "scripts": {
-    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
-    "dev:renderer": "vite",
-    "dev:electron": "wait-on http://localhost:5173 && electron .",
-    "build": "vite build",
-    "package": "electron-builder"
-  }
-}
-```
 
 ---
 
 # Tailwind CSS + MUI Integration Tips
 
-* Install Tailwind and configure `tailwind.config.cjs` to scan `src`.
+* Install Tailwind and configure `tailwind.config.js` to scan `src`.
 * MUI uses emotion; ensure emotion's `CacheProvider` is set up if you need to control injection order so Tailwind utilities and MUI styles coexist without specificity issues.
 * Example `index.css` (imported by renderer `main.tsx`):
 
 ```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 ```
 
 * When using both Tailwind and MUI, prefer Tailwind for layout/utility classes and MUI for complex components. Use MUI's `sx` prop for small overrides.
@@ -264,14 +239,6 @@ export default function Hello({ name = 'World' }: { name?: string }) {
 * `axios`
 * `@tanstack/react-query`
 * `plop`
-* `concurrently`, `wait-on`
-
----
-
-# Contributing & Templates
-
-* Add plop templates for pages, components, hooks, stores, or tests to keep the repo consistent.
-* Suggest code style rules (eslint, prettier) and add pre-commit hooks using `husky`.
 
 ---
 
@@ -280,13 +247,3 @@ export default function Hello({ name = 'World' }: { name?: string }) {
 MIT — feel free to reuse and adapt.
 
 ---
-
-# Next Steps
-
-If you want, I can:
-
-* generate the `plop-templates` files (component/page templates);
-* provide a complete `vite.config.ts` + `electron.main.ts` pair;
-* scaffold a minimal repo with full package.json and scripts.
-
-Tell me which you'd like next and I'll scaffold it out.
